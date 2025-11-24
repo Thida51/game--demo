@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>เกมงู (Snake)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="left">
+        <div class="hud">
+          <div class="badge">คะแนน: <span id="score">0</span></div>
+          <div class="badge">ความเร็ว: <span id="speed">1</span></div>
+          <div class="badge">สถานะ: <span id="status">พร้อม</span></div>
+        </div>
+        <canvas id="game" width="560" height="560"></canvas>
+        <div class="center">
+          <div class="mobile-controls" id="mobileControls">
+            <button class="small" data-dir="Up">▲</button>
+            <div style="display:flex;flex-direction:row;gap:6px;">
+              <button class="small" data-dir="Left">◀</button>
+              <button class="small" data-dir="Down">▼</button>
+              <button class="small" data-dir="Right">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div>
+          <h1>เกมงู (Snake)</h1>
+          <p>ใช้ปุ่มลูกศรบนคีย์บอร์ด หรือปุ่มบนหน้าจอมือถือเพื่อเล่น</p>
+        </div>
+        <div class="controls">
+          <button id="startBtn">เริ่ม / เริ่มใหม่</button>
+          <button id="pauseBtn" class="small">หยุด/เล่นต่อ</button>
+          <button id="muteBtn" class="small">ปิดเสียง</button>
+        </div>
+
+        <div class="info-box">
+          <p class="title">คำสั่ง:</p>
+          <ul>
+            <li>ลูกศร ← ↑ → ↓: บังคับงู</li>
+            <li>กินอาหารเพื่อเพิ่มคะแนนและความยาว</li>
+            <li>ชนตัวเองหรือขอบจบเกม</li>
+          </ul>
+        </div>
+
+        <div class="option-line">
+          <label class="small">ความเร็ว</label>
+          <input id="speedRange" type="range" min="1" max="10" value="4" />
+        </div>
+
+        <div class="option-line">
+          <label class="small">ขนาดกริด</label>
+          <select id="gridSize" class="small">
+            <option value="16">16 x 16</option>
+            <option value="20" selected>20 x 20</option>
+            <option value="28">28 x 28</option>
+            <option value="32">32 x 32</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
